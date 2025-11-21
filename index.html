@@ -1,0 +1,55 @@
+
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Ejercicio 2 - Cuadro que se mueve</title>
+<style>
+#cuadro {
+    width: 80px;
+    height: 80px;
+    background-color: orange;
+    margin: 20px auto;
+    transition: transform 0.4s ease;
+}
+button {
+    margin: 5px;
+    padding: 8px 15px;
+}
+body {
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+</style>
+</head>
+<body>
+
+<h2>Cuadro animado</h2>
+<div id="cuadro"></div>
+
+<button id="mover">Mover a la derecha</button>
+<button id="volver">Volver</button>
+
+<script>
+const cuadro = document.getElementById("cuadro");
+const btnMover = document.getElementById("mover");
+const btnVolver = document.getElementById("volver");
+
+let estaDesplazado = false;
+
+btnMover.addEventListener("click", () => {
+    if (!estaDesplazado) {
+        cuadro.style.transform = "translateX(100px)";
+        estaDesplazado = true;
+    }
+});
+
+btnVolver.addEventListener("click", () => {
+    if (estaDesplazado) {
+        cuadro.style.transform = "translateX(0)";
+        estaDesplazado = false;
+    }
+});
+</script>
+
+</body>
+</html>
